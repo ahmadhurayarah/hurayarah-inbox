@@ -20,7 +20,7 @@ export interface SendEmailParams {
 	bcc?: string | string[];
 	replyTo?: string | { email: string; name: string };
 	attachments?: {
-		content: string | ArrayBuffer; // base64 encoded string or raw ArrayBuffer
+		content: string | ArrayBuffer | Uint8Array; // base64 encoded string or raw bytes
 		filename: string;
 		type: string;
 		disposition: "attachment" | "inline";

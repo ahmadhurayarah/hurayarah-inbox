@@ -93,9 +93,7 @@ export default function ComposePanel() {
 
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		if (e.target.files) {
-			setAttachments([...attachments, ...Array.from(e.target.files)]);
-		}
+		if (e.target.files) setAttachments([...attachments, ...Array.from(e.target.files)]);
 		if (fileInputRef.current) fileInputRef.current.value = '';
 	};
 	const removeAttachment = (index: number) => {

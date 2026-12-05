@@ -111,8 +111,9 @@ export function HydrateFallback() {
 }
 
 export default function App() {
+	// Use useState to ensure each SSR request gets a fresh client while the
+	// browser reuses the same singleton across navigations.
 	const [queryClient] = useState(getQueryClient);
-
 	return (
 		<QueryClientProvider client={queryClient}>
 			<LinkProvider component={KumoLink}>

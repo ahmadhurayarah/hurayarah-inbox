@@ -230,7 +230,7 @@ export function useComposeForm(mailboxId?: string, _folder?: string) {
 					type: file.type || "application/octet-stream",
 					disposition: "attachment" as const,
 				};
-			})
+			}),
 		);
 	};
 
@@ -267,7 +267,7 @@ export function useComposeForm(mailboxId?: string, _folder?: string) {
 		const ccRecipients = splitEmailList(cc); const bccRecipients = splitEmailList(bcc);
 		const fromName = currentMailbox.settings?.fromName || currentMailbox.name;
 		const from = fromName && fromName !== currentMailbox.email ? { email: currentMailbox.email, name: fromName } : currentMailbox.email;
-		
+		const draftId = composeOptions.draftEmail?.id; const mode = composeOptions.mode; const originalId = composeOptions.originalEmail?.id || composeOptions.draftEmail?.in_reply_to;
 		setIsSending(true); toastManager.add({ title: "Sending email..." });
 		try {
 			const processedAttachments = attachments.length > 0 ? await processAttachments(attachments) : undefined;
@@ -281,7 +281,6 @@ export function useComposeForm(mailboxId?: string, _folder?: string) {
 				text: htmlToPlainText(body),
 				attachments: processedAttachments,
 			};
-			const draftId = composeOptions.draftEmail?.id; const mode = composeOptions.mode; const originalId = composeOptions.originalEmail?.id || composeOptions.draftEmail?.in_reply_to;
 			if ((mode === "reply" || mode === "reply-all") && originalId) await replyMutation.mutateAsync({ mailboxId, emailId: originalId, email: emailData });
 			else if (mode === "forward" && originalId) await forwardMutation.mutateAsync({ mailboxId, emailId: originalId, email: emailData });
 			else await sendEmailMutation.mutateAsync({ mailboxId, email: emailData });

@@ -60,7 +60,7 @@ npm run dev
 ### Configuration
 
 1. Set your domain in `wrangler.jsonc`
-2. Create an R2 bucket named `agentic-inbox`: `wrangler r2 bucket create agentic-inbox`
+2. Create an R2 bucket named `hurayarah-inbox`: `wrangler r2 bucket create hurayarah-inbox`. The Worker binds it as `BUCKET` in `wrangler.jsonc`; the bucket name is a Cloudflare resource binding, not an environment variable.
 
 ### Deploy
 
